@@ -16,12 +16,17 @@ class MonitoreoIndustrial
     // 3. Función con retorno
     static bool ValidarTemperatura(double tempActual)
     {
-        // Uso de variable local y global
         if (tempActual > LimiteAlertaGlobal)
         {
-            return true; // Hay alerta
+            return true;
         }
-        return false; // Todo normal
+        return false;
+    }
+
+    // Función de la Fase 2
+    static void CalibrarSensor(ref double temperatura, double ajuste)
+    {
+        temperatura += ajuste;
     }
 
     static void Main()
@@ -38,5 +43,11 @@ class MonitoreoIndustrial
         {
             Console.WriteLine("Estado del motor: Operativo y estable.");
         }
+
+        // Ejecución de la Fase 2
+        Console.WriteLine("\n--- Modo Calibración ---");
+        double ajusteTecnico = 2.5;
+        CalibrarSensor(ref lecturaSensor, ajusteTecnico); 
+        Console.WriteLine($"Temperatura tras calibración de +{ajusteTecnico}°C: {lecturaSensor}°C");
     }
 }
